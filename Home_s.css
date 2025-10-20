@@ -1,0 +1,162 @@
+/* ==================== Theme ==================== */
+:root{
+  --blue:#89CFF0;
+  --purple:#C8A2C8;
+  --purple-dark:#B266B2;
+  --text:#2c2c2c;
+  --background:#fff;
+  --gray-bg:#f6f7f9;
+}
+
+/* ==================== Base ==================== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Montserrat',system-ui,Arial,sans-serif;
+  color:var(--text);background:var(--background);line-height:1.6;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
+section{padding:3.5rem 1rem}
+.center-title{ text-align:center;font-weight:700;color:#000;margin-bottom:1.25rem;letter-spacing:.5px }
+
+/* ==================== Top bars ==================== */
+.welcome{background:var(--blue);color:#fff;text-align:center;padding:.25rem 1rem;font-size:.95rem}
+header{
+  position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;
+  min-height:64px;padding:.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;
+}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.logo img{height:100px;width:auto;display:block;margin-top:-22px;margin-bottom:-22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+header nav{flex:1;display:flex;justify-content:center}
+header nav ul{display:flex;list-style:none;gap:2.5rem}
+header nav a{
+  color:#fff;text-decoration:none;font-weight:600;font-size:1rem;
+  padding:.2rem .5rem;border-radius:.4rem;transition:background .25s ease;
+}
+header nav a:hover{background:rgba(255,255,255,.18)}
+.call{
+  background:var(--purple);color:#fff;text-decoration:none;font-weight:700;
+  padding:.45rem .85rem;border-radius:.6rem;white-space:nowrap;
+  transition:background .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.call:hover{background:var(--purple-dark);box-shadow:0 6px 14px rgba(0,0,0,.16);transform:translateY(-1px)}
+
+/* ==================== Hero (flex, not grid) ==================== */
+.hero{
+  min-height:72vh;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;padding:4rem 1rem;color:#fff;
+  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url('Living_room_backround.png') center/cover no-repeat;
+}
+.hero h1{font-size:2.4rem;margin:0 0 .75rem;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+.hero p{max-width:58rem;margin:0 auto 1.25rem;font-size:1rem}
+.cta{
+  display:inline-block;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;
+  padding:.75rem 1.25rem;border-radius:.6rem;transition:background .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.cta:hover{background:var(--purple-dark);box-shadow:0 10px 22px rgba(0,0,0,.22);transform:translateY(-2px)}
+
+/* ==================== Home: Services cards (flex) ==================== */
+.cards{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:1.5rem;
+}
+.card{
+  background:var(--blue);color:#fff;border-radius:1rem;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .25s ease,box-shadow .25s ease;
+  flex:1 1 300px;max-width:340px;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.img-box{height:180px;overflow:hidden}
+.img-box img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:.75rem 0 .25rem;font-weight:700;font-size:1.1rem}
+.card p{margin:.25rem 0 1rem}
+.services-btn-container{text-align:center;margin-top:2rem}
+.services-btn{
+  display:inline-block;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;
+  padding:.75rem 1.5rem;border-radius:.6rem;transition:background .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.services-btn:hover{background:var(--purple-dark);box-shadow:0 10px 22px rgba(0,0,0,.22);transform:translateY(-2px)}
+
+/* ==================== Services page: vertical rows (flex) ==================== */
+.services-vertical{padding:3.5rem 1rem}
+.service-row{
+  display:flex;align-items:flex-start;gap:2.5rem;margin-bottom:3rem;padding-bottom:2.25rem;border-bottom:1.5px solid #000;
+}
+.service-row .img-box{
+  flex:0 0 45%;height:360px;width:100%;border-radius:1rem;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.service-row .img-box img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.service-info{flex:1;padding-top:.25rem}
+.service-info h3{color:var(--blue);font-weight:700;font-size:1.4rem;margin-bottom:.5rem}
+.service-info p{margin-bottom:.9rem;color:#333;font-size:1rem}
+.service-info ul{padding-left:1.25rem;margin:0}
+.service-info li{margin-bottom:.5rem;line-height:1.6;font-size:.97rem}
+
+/* ==================== Why section (shared) ==================== */
+.why{background:var(--gray-bg)}
+.why ul{max-width:42rem;margin:0 auto;padding-left:1.2rem}
+.why li{margin:.4rem 0}
+
+/* ==================== Testimonials ==================== */
+/* Full-bleed strip (Home/About/Services when using just .testimonials) */
+.testimonials{
+  background:var(--blue);color:#fff;text-align:center;padding:5rem 1rem;
+  width:100vw;margin-left:calc(-50vw + 50%);border-radius:0;
+}
+.testimonials h2{font-size:1.9rem;font-weight:700;margin-bottom:2rem;color:#fff}
+.testimonial-cards{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1.5rem;max-width:1100px;margin:0 auto 2rem;
+}
+.testimonial-card{
+  background:#fff;color:#2c2c2c;border-radius:1rem;padding:1.25rem 1.5rem;box-shadow:0 4px 12px rgba(0,0,0,.15);max-width:300px;text-align:center;
+}
+.testimonial-buttons{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.testimonial-buttons a{
+  text-decoration:none;font-weight:600;font-size:1rem;padding:.9rem 1.75rem;border-radius:.6rem;transition:all .3s ease;
+}
+.btn-outline{color:#fff;border:2px solid #fff;background:transparent}
+.btn-outline:hover{background:rgba(255,255,255,.15)}
+.btn-solid{background:var(--purple);color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.btn-solid:hover{background:var(--purple-dark)}
+
+/* Testimonials “island” variant for testimonials.html */
+.testimonials.island{
+  width:auto;margin:6rem auto;border-radius:1.5rem;
+}
+
+/* ==================== Footer ==================== */
+footer{
+  background:var(--blue);color:#fff;text-align:center;padding:1rem;border-top:2px solid #fff;margin-top:auto;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width:600px){
+  header{flex-direction:column;align-items:center;gap:.5rem;padding:.6rem .75rem;text-align:center}
+  .logo img{height:64px;margin:0}
+  header nav{width:100%}
+  header nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;padding:.25rem 0}
+  header nav a{display:inline-block;padding:.55rem .8rem;line-height:1;border-radius:.6rem;font-size:.95rem;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  header nav a:hover{background:rgba(255,255,255,.22)}
+  .call{width:100%;max-width:520px;text-align:center;padding:.65rem .9rem;font-size:1rem;border-radius:.7rem}
+
+  .hero{min-height:60vh;padding:2.25rem 1rem;background-position:center}
+  .hero h1{font-size:1.55rem}.hero p{font-size:.95rem}
+
+  .cards{gap:1rem}
+  .card{flex-basis:100%;max-width:520px}
+
+  .testimonial-buttons{flex-direction:column;gap:.75rem}
+  .testimonial-buttons a{width:100%;max-width:520px;text-align:center;margin:0 auto}
+
+  .service-row{flex-direction:column}
+  .service-row .img-box{width:100%;height:200px;max-width:100%;margin:0 auto}
+}
+@media (min-width:601px) and (max-width:900px){
+  header{padding:.75rem 1rem}.logo img{height:90px}
+  header nav ul{gap:1.25rem}
+  .card{flex-basis:calc(50% - .75rem)}
+  .service-row .img-box{height:260px;max-width:600px;margin:0}
+}
+@media (min-width:901px){
+  header{padding:.5rem 2rem}
+  header nav ul{gap:3rem}
+}
